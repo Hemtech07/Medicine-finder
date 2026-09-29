@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Formulary — Medicine Index</title>
+<meta name="theme-color" content="#1F2E29">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEFE6;
+    --paper-2:#E3E6D9;
+    --ink:#1F2E29;
+    --ink-soft:#4B5850;
+    --line:#C7CBB9;
+    --amber:#B5842A;
+    --amber-deep:#8F6A20;
+    --rust:#A2503F;
+    --card:#F6F7F0;
+    --shadow: rgba(31,46,41,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      linear-gradient(var(--paper-2) 1px, transparent 1px);
+    background-size: 100% 2.6em;
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--amber); color:var(--paper);}
+
+  a, button, input, textarea{ font-family:inherit; }
+
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 2.4em 1.4em 5em;
+  }
+
+  header.top{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:1em;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.7em;
+    margin-bottom: 1.6em;
+    flex-wrap: wrap;
+  }
+  .brand-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7em;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color: var(--amber-deep);
+    margin:0 0 0.25em;
+  }
+  h1{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size: 2.1em;
+    margin:0;
+    letter-spacing: -0.01em;
+  }
+  .count-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78em;
+    color: var(--ink-soft);
+    text-align:right;
+    line-height:1.5;
+  }
+  .count-tag b{ color:var(--ink); font-size:1.15em; display:block;}
+
+  .toolbar{
+    display:flex;
+    gap:0.6em;
+    flex-wrap:wrap;
+    margin-bottom: 1.5em;
+    align-items:center;
+  }
+  .search-box{
+    flex: 1 1 320px;
+    position:relative;
+  }
+  .search-box input{
+    width:100%;
+    padding: 0.75em 1em 0.75em 2.4em;
+    border: 1.5px solid var(--ink);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 1em;
+    border-radius: 3px;
+    outline:none;
+    transition: box-shadow 0.15s ease, border-color .15s ease;
+  }
+  .search-box input:focus{
+    box-shadow: 0 0 0 3px rgba(181,132,42,0.25);
+    border-color: var(--amber-deep);
+  }
+  .search-box::before{
+    content:"⌕";
+    position:absolute;
+    left:0.7em;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:1.3em;
+    color: var(--ink-soft);
+    pointer-events:none;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82em;
+    letter-spacing:0.03em;
+    padding: 0.72em 1.1em;
+    border-radius:3px;
+    border:1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor:pointer;
+    white-space:nowrap;
+    transition: transform .12s ease, background .15s ease, color .15s ease;
+  }
+  .btn:hover{ background: var(--ink); color: var(--paper); }
+  .btn:active{ transform: translateY(1px); }
+  .btn.primary{
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn.primary:hover{ background: var(--amber-deep); border-color: var(--amber-deep); }
+  .btn.accent{
+    border-color: var(--amber-deep);
+    color: var(--amber-deep);
+  }
+  .btn.accent:hover{ background: var(--amber-deep); color: var(--paper); }
+  .btn.ghost{ border-color: var(--line); color: var(--ink-soft); }
+  .btn.ghost:hover{ background: var(--ink-soft); color:var(--paper); border-color: var(--ink-soft);}
+  .btn.danger{ border-color: var(--rust); color: var(--rust); }
+  .btn.danger:hover{ background: var(--rust); color:#fff; }
+
+  .filter-row{
+    display:flex;
+    gap:0.4em;
+    flex-wrap:wrap;
+    margin-bottom:1.8em;
+  }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72em;
+    letter-spacing:0.04em;
+    padding:0.4em 0.8em;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background: var(--paper);
+    color: var(--ink-soft);
+    cursor:pointer;
+  }
+  .chip.active{
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .empty-state{
+    text-align:center;
+    padding: 4em 1em;
+    color: var(--ink-soft);
+    border: 1.5px dashed var(--line);
+    border-radius: 6px;
+    background: var(--card);
+  }
+  .empty-state .glyph{ font-size:2.2em; margin-bottom:0.3em; display:block; }
+  .empty-state h3{ font-family:'Source Serif 4',serif; color:var(--ink); margin:0.2em 0; }
+  .empty-state p{ font-size:0.9em; max-width:34em; margin:0.4em auto 0; line-height:1.5;}
+
+  .groups{ display:flex; flex-direction:column; gap:1.8em; }
+  .group-header{
+    display:flex;
+    align-items:baseline;
+    gap:0.6em;
+    margin-bottom:0.6em;
+  }
+  .group-header .api-name{
+    font-family:'Source Serif 4', serif;
+    font-weight:600;
+    font-size:1.15em;
+  }
+  .group-header .api-line{
+    flex:1;
+    height:1px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 5px, transparent 5px 9px);
+  }
+  .group-header .api-count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7em;
+    color: var(--ink-soft);
+  }
+
+  .card-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 0.9em;
+  }
+
+  .med-card{
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    padding: 1em 1.1em 1em;
+    position:relative;
+    box-shadow: 3px 3px 0 var(--shadow);
+    transition: transform .12s ease, box-shadow .12s ease;
+    display:flex;
+    flex-direction:column;
+    gap:0.5em;
+  }
+  .med-card:hover{
+    transform: translate(-2px,-2px);
+    box-shadow: 5px 5px 0 var(--shadow);
+  }
+  .med-card .top-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:0.5em;
+  }
+  .med-name{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:1.18em;
+    line-height:1.2;
+  }
+  .strength-badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72em;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.25em 0.5em;
+    border-radius: 3px;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .med-field{
+    font-size:0.85em;
+    line-height:1.45;
+    color: var(--ink-soft);
+  }
+  .med-field b{
+    color: var(--ink);
+    font-weight:600;
+  }
+  .med-field.mono{ font-family:'IBM Plex Mono', monospace; font-size:0.78em; }
+  .composition-list{
+    display:flex;
+    flex-direction:column;
+    gap:0.3em;
+    margin:0.1em 0 0.2em;
+  }
+  .composition-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:0.6em;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78em;
+    padding:0.3em 0.55em;
+    background: var(--paper);
+    border:1px solid var(--line);
+    border-radius:3px;
+  }
+  .composition-row .ing-name{ color:var(--ink); font-weight:500; }
+  .composition-row .ing-strength{ color:var(--amber-deep); flex-shrink:0; }
+  .combo-flag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.65em;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color: var(--rust);
+    border:1px solid var(--rust);
+    padding:0.1em 0.45em;
+    border-radius:20px;
+    width:fit-content;
+  }
+  .manufacturer-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7em;
+    letter-spacing:0.03em;
+    color: var(--amber-deep);
+    border:1px solid var(--amber-deep);
+    padding:0.15em 0.5em;
+    border-radius: 20px;
+    width:fit-content;
+  }
+  .tag-row{ display:flex; gap:0.4em; flex-wrap:wrap; }
+  .form-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7em;
+    letter-spacing:0.03em;
+    color: var(--ink-soft);
+    border:1px solid var(--line);
+    padding:0.15em 0.5em;
+    border-radius: 20px;
+    width:fit-content;
+  }
+  .card-actions{
+    display:flex;
+    gap:0.4em;
+    margin-top:0.4em;
+    padding-top:0.6em;
+    border-top: 1px dashed var(--line);
+  }
+  .card-actions button{
+    flex:1;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68em;
+    padding:0.5em;
+    border-radius:3px;
+    border:1px solid var(--line);
+    background:transparent;
+    color: var(--ink-soft);
+    cursor:pointer;
+  }
+  .card-actions button:hover{ border-color: var(--ink); color: var(--ink); }
+  .card-actions button.del:hover{ border-color: var(--rust); color: var(--rust); }
+  .card-actions button.sub:hover{ border-color: var(--amber-deep); color: var(--amber-deep); }
+
+  /* Modal */
+  .modal-backdrop{
+    position:fixed; inset:0;
+    background: rgba(31,46,41,0.55);
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding: 3em 1em;
+    overflow-y:auto;
+    z-index:50;
+  }
+  .modal-backdrop.open{ display:flex; }
+  .modal{
+    background: var(--paper);
+    border:2px solid var(--ink);
+    border-radius:6px;
+    width:100%;
+    max-width: 560px;
+    padding: 1.8em;
+    box-shadow: 8px 8px 0 rgba(31,46,41,0.25);
+  }
+  .modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:0.5em;
+    margin-bottom:1.2em;
+  }
+  .modal-header h2{
+    font-family:'Source Serif 4', serif;
+    margin:0;
+    font-size:1.4em;
+  }
+  .modal-close{
+    background:none; border:none; font-size:1.4em; cursor:pointer; color:var(--ink-soft); line-height:1;
+  }
+  .field-group{ margin-bottom: 1em; }
+  .field-group label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72em;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color: var(--ink-soft);
+    margin-bottom:0.35em;
+  }
+  .field-group .req{ color: var(--rust); }
+  .field-group input, .field-group textarea, .field-group select{
+    width:100%;
+    padding:0.65em 0.8em;
+    border:1.5px solid var(--line);
+    border-radius:3px;
+    background: var(--card);
+    color: var(--ink);
+    font-size:0.95em;
+    outline:none;
+  }
+  .field-group input:focus, .field-group textarea:focus, .field-group select:focus{
+    border-color: var(--amber-deep);
+    box-shadow: 0 0 0 3px rgba(181,132,42,0.18);
+  }
+  .field-group textarea{ resize:vertical; min-height:4.2em; font-family:inherit; }
+  .field-row{ display:flex; gap:0.8em; }
+  .field-row .field-group{ flex:1; }
+  .ingredient-row{
+    display:flex;
+    gap:0.6em;
+    margin-bottom:0.5em;
+    align-items:flex-start;
+  }
+  .ingredient-row input{ flex:1; }
+  .ingredient-row input.strength-input{ flex: 0 0 30%; }
+  .ingredient-row .remove-ing{
+    flex-shrink:0;
+    background:none;
+    border:1.5px solid var(--line);
+    color: var(--ink-soft);
+    border-radius:3px;
+    width:2.4em;
+    height:2.4em;
+    cursor:pointer;
+    font-size:1em;
+    line-height:1;
+  }
+  .ingredient-row .remove-ing:hover{ border-color: var(--rust); color: var(--rust); }
+  .add-ing-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75em;
+    background:none;
+    border: 1px dashed var(--line);
+    color: var(--ink-soft);
+    padding: 0.5em 0.8em;
+    border-radius:3px;
+    cursor:pointer;
+    width:100%;
+    margin-top:0.1em;
+  }
+  .add-ing-btn:hover{ border-color: var(--amber-deep); color: var(--amber-deep); }
+  .hint{ font-size:0.75em; color:var(--ink-soft); margin-top:0.3em;}
+  .modal-actions{
+    display:flex; justify-content:flex-end; gap:0.6em; margin-top:1.4em;
+  }
+  .sub-source-line{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78em;
+    color: var(--ink-soft);
+    margin: -0.6em 0 1.2em;
+    line-height:1.5;
+  }
+  .sub-source-line b{ color: var(--ink); }
+  .sub-list{ display:flex; flex-direction:column; gap:0.7em; }
+  .sub-item{
+    border:1.5px solid var(--ink);
+    border-radius:4px;
+    padding:0.85em 1em;
+    background: var(--card);
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:0.8em;
+  }
+  .sub-item .sub-name{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:1.05em;
+    margin-bottom:0.2em;
+  }
+  .sub-item .sub-meta{
+    font-size:0.8em;
+    color: var(--ink-soft);
+    line-height:1.5;
+  }
+  .sub-empty{
+    text-align:center;
+    padding: 2.2em 1em;
+    color: var(--ink-soft);
+    border: 1.5px dashed var(--line);
+    border-radius: 6px;
+    background: var(--card);
+    font-size:0.9em;
+    line-height:1.5;
+  }
+
+  footer.status-bar{
+    position:fixed;
+    bottom:0; left:0; right:0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72em;
+    padding: 0.55em 1.4em;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    letter-spacing:0.02em;
+    z-index: 40;
+  }
+  footer.status-bar span.dot{
+    color: var(--amber);
+  }
+  .toast{
+    position:fixed;
+    bottom: 3.4em;
+    left:50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--ink);
+    color: var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78em;
+    padding:0.7em 1.2em;
+    border-radius: 4px;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 60;
+    border: 1px solid var(--amber);
+  }
+  .toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
+
+  #importFileInput{ display:none; }
+
+  @media (max-width: 560px){
+    h1{ font-size:1.6em; }
+    header.top{ align-items:flex-start; flex-direction:column; }
+    .count-tag{ text-align:left; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+
+  :focus-visible{
+    outline: 2.5px solid var(--amber-deep);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="brand-eyebrow">Local Formulary · No.001</p>
+      <h1>The Formulary</h1>
+    </div>
+    <div class="count-tag">
+      <b id="medCount">0</b>entries on record
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search by name, active ingredient, manufacturer, use…" autocomplete="off">
+    </div>
+    <button class="btn primary" id="openAddBtn">+ Add Medicine</button>
+    <button class="btn accent" id="exportBtn">↓ Export</button>
+    <button class="btn accent" id="importBtn">↑ Import</button>
+    <input type="file" id="importFileInput" accept="application/json">
+  </div>
+
+  <div class="filter-row" id="filterRow">
+    <button class="chip active" data-filter="all">All entries</button>
+    <button class="chip" data-filter="grouped">Grouped by ingredient</button>
+  </div>
+
+  <div id="resultsArea"></div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Add Medicine</h2>
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+    </div>
+    <form id="medForm">
+      <input type="hidden" id="editId">
+      <div class="field-group">
+        <label>Brand / Medicine name <span class="req">*</span></label>
+        <input type="text" id="fName" required placeholder="e.g. Calpol">
+      </div>
+      <div class="field-group">
+        <label>Active ingredient(s) / API <span class="req">*</span></label>
+        <div id="ingredientList"></div>
+        <button type="button" class="add-ing-btn" id="addIngBtn">+ Add another active ingredient</button>
+        <p class="hint">List every API in this medicine, each with its own strength — useful for combination drugs.</p>
+      </div>
+      <div class="field-group">
+        <label>Manufacturer</label>
+        <input type="text" id="fManufacturer" placeholder="e.g. GSK">
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label>Dosage form <span class="req">*</span></label>
+          <select id="fForm" required>
+            <option value="">Select form</option>
+            <option>Tablet (Tab)</option>
+            <option>Capsule (Cap)</option>
+            <option>Syrup (Syp)</option>
+            <option>Suspension</option>
+            <option>Drops</option>
+            <option>Cream</option>
+            <option>Ointment</option>
+            <option>Gel</option>
+            <option>Lotion</option>
+            <option>Powder</option>
+            <option>Sachet</option>
+            <option>Injection</option>
+            <option>Inhaler</option>
+            <option>Spray</option>
+            <option>Eye Drops</option>
+            <option>Ear Drops</option>
+            <option>Nasal Drops</option>
+            <option>Suppository</option>
+            <option>Mouthwash</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Source / reference</label>
+          <input type="text" id="fSource" placeholder="Optional">
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Uses / Indications <span class="req">*</span></label>
+        <textarea id="fUses" required placeholder="e.g. Fever, mild to moderate pain relief"></textarea>
+      </div>
+      <div class="field-group">
+        <label>Notes (dosage form, category, etc.)</label>
+        <textarea id="fNotes" placeholder="e.g. Tablet · OTC · Pain relief category"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn primary" id="saveBtn">Save Entry</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="subBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="subModalTitle">Substitutes</h2>
+      <button class="modal-close" id="subCloseBtn">&times;</button>
+    </div>
+    <p class="sub-source-line" id="subSourceLine"></p>
+    <div id="subResults"></div>
+  </div>
+</div>
+
+<footer class="status-bar">
+  <span><span class="dot">●</span> stored locally in this browser — nothing leaves your device</span>
+  <span id="lastSaved">no changes yet</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'formulary_medicines_v1';
+  let medicines = [];
+  let currentFilter = 'all';
+  let editingId = null;
+
+  // ---------- Storage ----------
+  function loadMedicines(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      medicines = raw ? JSON.parse(raw) : [];
+      // migrate any entries saved under the older single-API schema
+      let migrated = false;
+      medicines = medicines.map(m=>{
+        if(!Array.isArray(m.apis)){
+          migrated = true;
+          const { api, strength, ...rest } = m;
+          return { ...rest, apis: [{ name: api || '', strength: strength || '' }] };
+        }
+        return m;
+      });
+      if(migrated) saveMedicines();
+    }catch(e){
+      console.error('Failed to load medicines', e);
+      medicines = [];
+    }
+  }
+  function saveMedicines(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(medicines));
+    document.getElementById('lastSaved').textContent = 'saved ' + new Date().toLocaleTimeString();
+  }
+
+  function uid(){
+    return 'm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8);
+  }
+
+  // ---------- Toast ----------
+  let toastTimer = null;
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> t.classList.remove('show'), 2400);
+  }
+
+  // ---------- Rendering ----------
+  function escapeHtml(str){
+    if(!str) return '';
+    return str.replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+
+  function matchesSearch(med, q){
+    if(!q) return true;
+    q = q.toLowerCase();
+    const apiFields = (med.apis || []).flatMap(a => [a.name, a.strength]);
+    return [med.name, med.manufacturer, med.uses, med.notes, med.form, med.source, ...apiFields]
+      .filter(Boolean)
+      .some(field => field.toLowerCase().includes(q));
+  }
+
+  function renderCard(med){
+    const apis = med.apis && med.apis.length ? med.apis : [{ name:'Unspecified', strength:'' }];
+    const isCombo = apis.length > 1;
+
+    let compositionHtml;
+    if(isCombo){
+      compositionHtml = `<div class="composition-list">` + apis.map(a => `
+        <div class="composition-row">
+          <span class="ing-name">${escapeHtml(a.name)}</span>
+          ${a.strength ? `<span class="ing-strength">${escapeHtml(a.strength)}</span>` : ''}
+        </div>
+      `).join('') + `</div>`;
+    } else {
+      compositionHtml = `<div class="med-field mono"><b>API</b> — ${escapeHtml(apis[0].name)}</div>`;
+    }
+
+    const strengthBadge = (!isCombo && apis[0].strength) ? `<span class="strength-badge">${escapeHtml(apis[0].strength)}</span>` : '';
+    const comboFlag = isCombo ? `<span class="combo-flag">${apis.length} APIs · combination</span>` : '';
+
+    return `
+      <div class="med-card" data-id="${med.id}">
+        <div class="top-row">
+          <div class="med-name">${escapeHtml(med.name)}</div>
+          ${strengthBadge}
+        </div>
+        ${comboFlag}
+        ${compositionHtml}
+        ${(med.manufacturer || med.form) ? `
+          <div class="tag-row">
+            ${med.manufacturer ? `<span class="manufacturer-tag">${escapeHtml(med.manufacturer)}</span>` : ''}
+            ${med.form ? `<span class="form-tag">${escapeHtml(med.form)}</span>` : ''}
+          </div>` : ''}
+        ${med.uses ? `<div class="med-field"><b>Uses:</b> ${escapeHtml(med.uses)}</div>` : ''}
+        ${med.notes ? `<div class="med-field"><b>Notes:</b> ${escapeHtml(med.notes)}</div>` : ''}
+        ${med.source ? `<div class="med-field"><b>Source:</b> ${escapeHtml(med.source)}</div>` : ''}
+        <div class="card-actions">
+          <button class="sub" data-id="${med.id}">⇄ Substitutes</button>
+          <button class="edit" data-id="${med.id}">Edit</button>
+          <button class="del" data-id="${med.id}">Delete</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function rankScore(med, q){
+    // lower is better: exact name match, then name starts-with, then API exact/prefix, then any other field match
+    const name = (med.name || '').toLowerCase();
+    if(name === q) return 0;
+    if(name.startsWith(q)) return 1;
+    const apiNames = (med.apis || []).map(a => (a.name || '').toLowerCase());
+    if(apiNames.some(a => a === q)) return 2;
+    if(apiNames.some(a => a.startsWith(q))) return 3;
+    if(name.includes(q)) return 4;
+    return 5;
+  }
+
+  function render(){
+    const q = document.getElementById('searchInput').value.trim();
+    const qLower = q.toLowerCase();
+    let filtered = medicines.filter(m => matchesSearch(m, q));
+    if(q){
+      filtered = filtered.slice().sort((a,b)=>{
+        const ra = rankScore(a, qLower), rb = rankScore(b, qLower);
+        return ra - rb || (a.name || '').localeCompare(b.name || '');
+      });
+    } else {
+      filtered = filtered.slice().sort((a,b)=> (a.name || '').localeCompare(b.name || ''));
+    }
+    const area = document.getElementById('resultsArea');
+    document.getElementById('medCount').textContent = medicines.length;
+
+    if(medicines.length === 0){
+      area.innerHTML = `
+        <div class="empty-state">
+          <span class="glyph">℞</span>
+          <h3>The formulary is empty</h3>
+          <p>Add your first medicine, or import an existing JSON file, to begin building your local index.</p>
+        </div>`;
+      return;
+    }
+
+    if(filtered.length === 0){
+      area.innerHTML = `
+        <div class="empty-state">
+          <span class="glyph">⌕</span>
+          <h3>No matches</h3>
+          <p>Nothing matches "${escapeHtml(q)}" across name, active ingredient, manufacturer, uses or notes.</p>
+        </div>`;
+      return;
+    }
+
+    if(currentFilter === 'grouped'){
+      // group by API (case-insensitive), so similar medicines (same active ingredient) sit together
+      const groups = {};
+      filtered.forEach(m=>{
+        const apis = m.apis && m.apis.length ? m.apis : [{ name:'Unspecified' }];
+        apis.forEach(a=>{
+          const key = (a.name || 'Unspecified').trim();
+          const keyLower = key.toLowerCase();
+          if(!groups[keyLower]) groups[keyLower] = { label:key, items:[] };
+          if(!groups[keyLower].items.some(x => x.id === m.id)) groups[keyLower].items.push(m);
+        });
+      });
+      const sortedKeys = Object.keys(groups).sort((a,b)=> groups[a].label.localeCompare(groups[b].label));
+      area.innerHTML = `<div class="groups">` + sortedKeys.map(k=>{
+        const g = groups[k];
+        const countLabel = g.items.length > 1 ? `${g.items.length} similar medicines` : `1 medicine`;
+        return `
+          <div class="group">
+            <div class="group-header">
+              <span class="api-name">${escapeHtml(g.label)}</span>
+              <span class="api-line"></span>
+              <span class="api-count">${countLabel}</span>
+            </div>
+            <div class="card-grid">
+              ${g.items.map(renderCard).join('')}
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    } else {
+      area.innerHTML = `<div class="card-grid">${filtered.map(renderCard).join('')}</div>`;
+    }
+  }
+
+  // ---------- Modal ----------
+  const backdrop = document.getElementById('modalBackdrop');
+  const form = document.getElementById('medForm');
+
+  const ingredientList = document.getElementById('ingredientList');
+
+  function addIngredientRow(name, strength){
+    const row = document.createElement('div');
+    row.className = 'ingredient-row';
+    row.innerHTML = `
+      <input type="text" class="ing-name-input" placeholder="Active ingredient e.g. Paracetamol" value="${escapeHtml(name || '')}">
+      <input type="text" class="strength-input" placeholder="Strength e.g. 500mg" value="${escapeHtml(strength || '')}">
+      <button type="button" class="remove-ing" title="Remove ingredient">&times;</button>
+    `;
+    row.querySelector('.remove-ing').addEventListener('click', ()=>{
+      if(ingredientList.children.length > 1){
+        row.remove();
+      } else {
+        row.querySelector('.ing-name-input').value = '';
+        row.querySelector('.strength-input').value = '';
+      }
+    });
+    ingredientList.appendChild(row);
+  }
+
+  document.getElementById('addIngBtn').addEventListener('click', ()=> addIngredientRow('', ''));
+
+  function getIngredientsFromForm(){
+    return Array.from(ingredientList.querySelectorAll('.ingredient-row')).map(row => ({
+      name: row.querySelector('.ing-name-input').value.trim(),
+      strength: row.querySelector('.strength-input').value.trim()
+    })).filter(a => a.name);
+  }
+
+  function openModal(med){
+    editingId = med ? med.id : null;
+    document.getElementById('modalTitle').textContent = med ? 'Edit Medicine' : 'Add Medicine';
+    document.getElementById('fName').value = med ? med.name : '';
+    document.getElementById('fManufacturer').value = med ? med.manufacturer : '';
+    document.getElementById('fForm').value = med ? (med.form || '') : '';
+    document.getElementById('fSource').value = med ? (med.source || '') : '';
+    document.getElementById('fUses').value = med ? med.uses : '';
+    document.getElementById('fNotes').value = med ? med.notes : '';
+
+    ingredientList.innerHTML = '';
+    const apis = (med && med.apis && med.apis.length) ? med.apis : [{ name:'', strength:'' }];
+    apis.forEach(a => addIngredientRow(a.name, a.strength));
+
+    backdrop.classList.add('open');
+    setTimeout(()=> document.getElementById('fName').focus(), 50);
+  }
+  function closeModal(){
+    backdrop.classList.remove('open');
+    form.reset();
+    ingredientList.innerHTML = '';
+    editingId = null;
+  }
+
+  document.getElementById('openAddBtn').addEventListener('click', ()=> openModal(null));
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('cancelBtn').addEventListener('click', closeModal);
+  backdrop.addEventListener('click', (e)=>{ if(e.target === backdrop) closeModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && backdrop.classList.contains('open')) closeModal(); });
+
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name = document.getElementById('fName').value.trim();
+    const apis = getIngredientsFromForm();
+    const manufacturer = document.getElementById('fManufacturer').value.trim();
+    const dosageForm = document.getElementById('fForm').value.trim();
+    const source = document.getElementById('fSource').value.trim();
+    const uses = document.getElementById('fUses').value.trim();
+    const notes = document.getElementById('fNotes').value.trim();
+
+    if(!name || apis.length === 0){
+      showToast('Name and at least one active ingredient are required');
+      return;
+    }
+    if(!dosageForm){
+      showToast('Dosage form is required');
+      return;
+    }
+    if(!uses){
+      showToast('Uses / Indications is required');
+      return;
+    }
+
+    if(editingId){
+      const idx = medicines.findIndex(m => m.id === editingId);
+      if(idx > -1){
+        medicines[idx] = { ...medicines[idx], name, apis, manufacturer, form: dosageForm, source, uses, notes };
+      }
+      showToast('Entry updated');
+    } else {
+      medicines.push({ id: uid(), name, apis, manufacturer, form: dosageForm, source, uses, notes, addedAt: new Date().toISOString() });
+      showToast('Medicine added');
+    }
+    saveMedicines();
+    render();
+    closeModal();
+  });
+
+  // ---------- Card actions (edit/delete) ----------
+  document.getElementById('resultsArea').addEventListener('click', (e)=>{
+    const editBtn = e.target.closest('.edit');
+    const delBtn = e.target.closest('.del');
+    const subBtn = e.target.closest('.sub');
+    if(editBtn){
+      const med = medicines.find(m => m.id === editBtn.dataset.id);
+      if(med) openModal(med);
+    }
+    if(delBtn){
+      const med = medicines.find(m => m.id === delBtn.dataset.id);
+      if(med && confirm(`Delete "${med.name}" from the formulary?`)){
+        medicines = medicines.filter(m => m.id !== med.id);
+        saveMedicines();
+        render();
+        showToast('Entry deleted');
+      }
+    }
+    if(subBtn){
+      const med = medicines.find(m => m.id === subBtn.dataset.id);
+      if(med) openSubModal(med);
+    }
+  });
+
+  // ---------- Substitute Medicine ----------
+  function compositionSignature(med){
+    const apis = (med.apis || [])
+      .filter(a => a && a.name)
+      .map(a => (a.name || '').trim().toLowerCase())
+      .sort();
+    return apis.join('::');
+  }
+
+  function findSubstitutes(med){
+    const sig = compositionSignature(med);
+    if(!sig) return [];
+    return medicines.filter(m => m.id !== med.id && compositionSignature(m) === sig);
+  }
+
+  function renderSubItem(med){
+    const apis = med.apis && med.apis.length ? med.apis : [];
+    const compositionText = apis.map(a => a.strength ? `${a.name} ${a.strength}` : a.name).join(' + ');
+    const metaParts = [];
+    if(med.manufacturer) metaParts.push(escapeHtml(med.manufacturer));
+    if(med.form) metaParts.push(escapeHtml(med.form));
+    return `
+      <div class="sub-item">
+        <div>
+          <div class="sub-name">${escapeHtml(med.name)}</div>
+          <div class="sub-meta">${escapeHtml(compositionText)}${metaParts.length ? ' · ' + metaParts.join(' · ') : ''}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function openSubModal(med){
+    const subs = findSubstitutes(med);
+    document.getElementById('subModalTitle').textContent = 'Substitutes for ' + med.name;
+    const apis = med.apis && med.apis.length ? med.apis : [];
+    const ingredientNames = apis.map(a => a.name).join(' + ');
+    document.getElementById('subSourceLine').innerHTML = ingredientNames
+      ? `Matching by active ingredient(s), regardless of strength: <b>${escapeHtml(ingredientNames)}</b>`
+      : `This medicine has no recorded active ingredients to match against.`;
+
+    const resultsEl = document.getElementById('subResults');
+    if(subs.length === 0){
+      resultsEl.innerHTML = `
+        <div class="sub-empty">
+          No substitutes found in your formulary yet.<br>
+          Add another medicine with the same active ingredient(s) to see it listed here.
+        </div>`;
+    } else {
+      resultsEl.innerHTML = `<div class="sub-list">${subs.map(renderSubItem).join('')}</div>`;
+    }
+    subBackdrop.classList.add('open');
+  }
+  function closeSubModal(){
+    subBackdrop.classList.remove('open');
+  }
+
+  const subBackdrop = document.getElementById('subBackdrop');
+  document.getElementById('subCloseBtn').addEventListener('click', closeSubModal);
+  subBackdrop.addEventListener('click', (e)=>{ if(e.target === subBackdrop) closeSubModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && subBackdrop.classList.contains('open')) closeSubModal(); });
+
+  // ---------- Search & filters ----------
+  document.getElementById('searchInput').addEventListener('input', render);
+  document.getElementById('filterRow').addEventListener('click', (e)=>{
+    const chip = e.target.closest('.chip');
+    if(!chip) return;
+    document.querySelectorAll('.chip').forEach(c=> c.classList.remove('active'));
+    chip.classList.add('active');
+    currentFilter = chip.dataset.filter;
+    render();
+  });
+
+  // ---------- Export ----------
+  document.getElementById('exportBtn').addEventListener('click', ()=>{
+    if(medicines.length === 0){
+      showToast('Nothing to export yet');
+      return;
+    }
+    const dataStr = JSON.stringify({ app: 'The Formulary', exportedAt: new Date().toISOString(), medicines }, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `formulary-export-${new Date().toISOString().slice(0,10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Exported ' + medicines.length + ' entries');
+  });
+
+  // ---------- Import ----------
+  const importInput = document.getElementById('importFileInput');
+  document.getElementById('importBtn').addEventListener('click', ()=> importInput.click());
+  importInput.addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = (evt)=>{
+      try{
+        const parsed = JSON.parse(evt.target.result);
+        let incoming = Array.isArray(parsed) ? parsed : parsed.medicines;
+        if(!Array.isArray(incoming)) throw new Error('Unrecognized JSON shape');
+
+        incoming = incoming
+          .filter(m => m && m.name && (m.api || (Array.isArray(m.apis) && m.apis.length) || (Array.isArray(m.ingredients) && m.ingredients.length)))
+          .map(m => {
+            let apis;
+            if(Array.isArray(m.apis) && m.apis.length){
+              apis = m.apis
+                .filter(a => a && a.name)
+                .map(a => ({ name: String(a.name).trim(), strength: a.strength ? String(a.strength).trim() : '' }));
+            } else if(Array.isArray(m.ingredients) && m.ingredients.length){
+              // "My Medicine Finder" backup shape
+              apis = m.ingredients
+                .filter(a => a && a.name)
+                .map(a => ({ name: String(a.name).trim(), strength: a.strength ? String(a.strength).trim() : '' }));
+            } else {
+              // backward compatibility with the older single-API export shape
+              apis = [{ name: String(m.api).trim(), strength: m.strength ? String(m.strength).trim() : '' }];
+            }
+            const manufacturer = m.manufacturer || m.company || '';
+            const uses = m.uses || m.use || '';
+            const form = m.form || '';
+            const source = m.source || '';
+            return {
+              id: m.id || uid(),
+              name: String(m.name).trim(),
+              apis,
+              manufacturer: String(manufacturer).trim(),
+              form: String(form).trim(),
+              source: String(source).trim(),
+              uses: String(uses).trim(),
+              notes: m.notes ? String(m.notes).trim() : '',
+              addedAt: m.addedAt || m.updatedAt || new Date().toISOString()
+            };
+          })
+          .filter(m => m.apis.length > 0);
+
+        if(incoming.length === 0){
+          showToast('No valid entries found in file');
+          return;
+        }
+
+        let added = 0, skipped = 0, replaced = false;
+        if(medicines.length > 0){
+          const doReplace = confirm(
+            `This file has ${incoming.length} medicine(s).\n\n` +
+            `OK = Replace your current formulary with this file\n` +
+            `Cancel = Merge into your current formulary`
+          );
+          if(doReplace){
+            medicines = incoming;
+            added = incoming.length;
+            replaced = true;
+          }
+        }
+        if(!replaced){
+          const existingIds = new Set(medicines.map(m=>m.id));
+          incoming.forEach(m=>{
+            if(existingIds.has(m.id)){
+              skipped++;
+            } else {
+              medicines.push(m);
+              existingIds.add(m.id);
+              added++;
+            }
+          });
+        }
+
+        saveMedicines();
+        render();
+        showToast(replaced
+          ? `Replaced formulary with ${added} entries`
+          : `Imported ${added} entries${skipped ? ', ' + skipped + ' duplicates skipped' : ''}`);
+      }catch(err){
+        console.error(err);
+        showToast('Import failed — invalid JSON file');
+      }
+      importInput.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  // ---------- Init ----------
+  loadMedicines();
+  render();
+})();
+if('serviceWorker' in navigator){ window.addEventListener('load', ()=> navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+</script>
+
+</body>
+</html>
