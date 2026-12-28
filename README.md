@@ -1,6 +1,6 @@
 # The Formulary — Medicine Index
 
-A medicine finder app: search medicines, group by active ingredient, find substitutes, import/export JSON. Data is stored on-device only.
+A medicine finder app: search medicines, group by active ingredient, find substitutes, import/export JSON. Data is stored on-device, with optional sync to a private GitHub repo.
 
 ## Install on Android (PWA)
 1. Host with GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).
